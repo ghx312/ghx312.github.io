@@ -33,15 +33,15 @@ Note that $$a^*$$ means the conjugate of $$a$$.
 
 #### Inner Product  
 The inner product $$\braket{\phi|\psi}$$ multiplies a Bra and a Ket to yield a scalar. It measure the overlap between 2 quantum states:  
--$$\braket{\phi|\psi} = \begin{pmatrix} a^* \ b^* \end{pmatrix} \begin{pmatrix} a \\ b \end{pmatrix} = a^*\alpha + b^*\beta$$  
+$$\braket{\phi|\psi} = \begin{pmatrix} a^* \ b^* \end{pmatrix} \begin{pmatrix} a \\ b \end{pmatrix} = a^*\alpha + b^*\beta$$  
 
 #### Superposition State  
 A general qubit state, $$\ket{\psi}$$ is a linear combination of these basis states:  
--$$\ket{\psi} = \alpha\ket{0} + \beta\ket{1} = \begin{pmatrix} \alpha \\ \beta \end{pmatrix}$$  
+$$\ket{\psi} = \alpha\ket{0} + \beta\ket{1} = \begin{pmatrix} \alpha \\ \beta \end{pmatrix}$$  
 
 #### The Normalization Law  
 When a qubit is measured, it must collapse to either 0 or 1, hence the total probability must equal to 1:  
--$$\vert\vert\alpha\vert\vert^2 + \vert\vert\beta\vert\vert^2 = 1$$  
+$$\vert\vert\alpha\vert\vert^2 + \vert\vert\beta\vert\vert^2 = 1$$  
 
 ### Qubit States, Basis and Operations  
 #### The Hadamard (Diagonal) Basis  
@@ -51,10 +51,10 @@ Both Hadamard Basis if measured using a standard basis detector, have a 50/50 ex
 
 #### Tensor Product  
 To combine multiple qubits into a single system, we use the tensor product. For two qubits:  
--$$\ket{0} \otimes \ket{0} = \ket{00} = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \otimes \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 1 \cdot 1 \\ 1 \cdot 0 \\ 0 \cdot 1 \\ 0 \cdot 0 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \\ 0 \\ 0 \end{pmatrix}$$  
+$$\ket{0} \otimes \ket{0} = \ket{00} = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \otimes \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 1 \cdot 1 \\ 1 \cdot 0 \\ 0 \cdot 1 \\ 0 \cdot 0 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \\ 0 \\ 0 \end{pmatrix}$$  
 
 General Formula for two-qubit tensor product:  
--$$a \otimes b = \ket{ab} = \begin{pmatrix} a_1 \\ a_2 \end{pmatrix} \otimes \begin{pmatrix} b_1 \\ b_2 \end{pmatrix} = \begin{pmatrix} a_1 \cdot \begin{pmatrix} b_1 \\ b_2 \end{pmatrix} \\ a_2 \cdot \begin{pmatrix} b_1 \\ b_2 \end{pmatrix} \end{pmatrix} = \begin{pmatrix} a_1b_1 \\ a_1b_2 \\ a_2b_1 \\ a_2b_2 \end{pmatrix}$$  
+$$a \otimes b = \ket{ab} = \begin{pmatrix} a_1 \\ a_2 \end{pmatrix} \otimes \begin{pmatrix} b_1 \\ b_2 \end{pmatrix} = \begin{pmatrix} a_1 \cdot \begin{pmatrix} b_1 \\ b_2 \end{pmatrix} \\ a_2 \cdot \begin{pmatrix} b_1 \\ b_2 \end{pmatrix} \end{pmatrix} = \begin{pmatrix} a_1b_1 \\ a_1b_2 \\ a_2b_1 \\ a_2b_2 \end{pmatrix}$$  
 
 The four basis states for a two-qubit system are $$\ket{00}$$, $$\ket{01}$$, $$\ket{10}$$, $$\ket{11}$$.  
 
