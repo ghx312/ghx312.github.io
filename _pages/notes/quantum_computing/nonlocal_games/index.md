@@ -1,7 +1,7 @@
 ---
 layout: terminal
 title: Hyperloglog
-permalink: /notes/qc/nonlocalgames
+permalink: /notes/qc/nonlocalgames/
 ---
 
 # Non-Local Games  
