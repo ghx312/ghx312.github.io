@@ -1,7 +1,7 @@
 ---
 layout: terminal_centered
 title: Hyperloglog
-permalink: /writeups/sctf/hyperloglog/
+permalink: /writeups/sctf26/hyperloglog/
 date: 2026-06-27
 category: writeups
 ---

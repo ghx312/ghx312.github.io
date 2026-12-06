@@ -1,7 +1,7 @@
 ---
 layout: terminal_centered
 title: CHSH Game
-permalink: /writeups/sctf/chshgame/
+permalink: /writeups/sctf26/chshgame/
 date: 2026-06-27
 category: writeups
 ---

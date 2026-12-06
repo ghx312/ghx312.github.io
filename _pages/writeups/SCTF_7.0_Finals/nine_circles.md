@@ -1,7 +1,7 @@
 ---
 layout: terminal_centered
 title: Nine Circles
-permalink: /writeups/sctf/ninecircles/
+permalink: /writeups/sctf26/ninecircles/
 date: 2026-06-27
 category: writeups
 ---

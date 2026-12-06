@@ -1,65 +1,142 @@
-.highlight pre { background-color: #272822; }
-.highlight .hll { background-color: #272822; }
-.highlight .c { color: #75715e } /* Comment */
-.highlight .err { color: #960050; background-color: #1e0010 } /* Error */
-.highlight .k { color: #66d9ef } /* Keyword */
-.highlight .l { color: #ae81ff } /* Literal */
-.highlight .n { color: #f8f8f2 } /* Name */
-.highlight .o { color: #f92672 } /* Operator */
-.highlight .p { color: #f8f8f2 } /* Punctuation */
-.highlight .cm { color: #75715e } /* Comment.Multiline */
-.highlight .cp { color: #75715e } /* Comment.Preproc */
-.highlight .c1 { color: #75715e } /* Comment.Single */
-.highlight .cs { color: #75715e } /* Comment.Special */
-.highlight .ge { font-style: italic } /* Generic.Emph */
-.highlight .gs { font-weight: bold } /* Generic.Strong */
-.highlight .kc { color: #66d9ef } /* Keyword.Constant */
-.highlight .kd { color: #66d9ef } /* Keyword.Declaration */
-.highlight .kn { color: #f92672 } /* Keyword.Namespace */
-.highlight .kp { color: #66d9ef } /* Keyword.Pseudo */
-.highlight .kr { color: #66d9ef } /* Keyword.Reserved */
-.highlight .kt { color: #66d9ef } /* Keyword.Type */
-.highlight .ld { color: #e6db74 } /* Literal.Date */
-.highlight .m { color: #ae81ff } /* Literal.Number */
-.highlight .s { color: #e6db74 } /* Literal.String */
-.highlight .na { color: #a6e22e } /* Name.Attribute */
-.highlight .nb { color: #f8f8f2 } /* Name.Builtin */
-.highlight .nc { color: #a6e22e } /* Name.Class */
-.highlight .no { color: #66d9ef } /* Name.Constant */
-.highlight .nd { color: #a6e22e } /* Name.Decorator */
-.highlight .ni { color: #f8f8f2 } /* Name.Entity */
-.highlight .ne { color: #a6e22e } /* Name.Exception */
-.highlight .nf { color: #a6e22e } /* Name.Function */
-.highlight .nl { color: #f8f8f2 } /* Name.Label */
-.highlight .nn { color: #f8f8f2 } /* Name.Namespace */
-.highlight .nx { color: #a6e22e } /* Name.Other */
-.highlight .py { color: #f8f8f2 } /* Name.Property */
-.highlight .nt { color: #f92672 } /* Name.Tag */
-.highlight .nv { color: #f8f8f2 } /* Name.Variable */
-.highlight .ow { color: #f92672 } /* Operator.Word */
-.highlight .w { color: #f8f8f2 } /* Text.Whitespace */
-.highlight .mf { color: #ae81ff } /* Literal.Number.Float */
-.highlight .mh { color: #ae81ff } /* Literal.Number.Hex */
-.highlight .mi { color: #ae81ff } /* Literal.Number.Integer */
-.highlight .mo { color: #ae81ff } /* Literal.Number.Oct */
-.highlight .sb { color: #e6db74 } /* Literal.String.Backtick */
-.highlight .sc { color: #e6db74 } /* Literal.String.Char */
-.highlight .sd { color: #e6db74 } /* Literal.String.Doc */
-.highlight .s2 { color: #e6db74 } /* Literal.String.Double */
-.highlight .se { color: #ae81ff } /* Literal.String.Escape */
-.highlight .sh { color: #e6db74 } /* Literal.String.Heredoc */
-.highlight .si { color: #e6db74 } /* Literal.String.Interpol */
-.highlight .sx { color: #e6db74 } /* Literal.String.Other */
-.highlight .sr { color: #e6db74 } /* Literal.String.Regex */
-.highlight .s1 { color: #e6db74 } /* Literal.String.Single */
-.highlight .ss { color: #e6db74 } /* Literal.String.Symbol */
-.highlight .bp { color: #f8f8f2 } /* Name.Builtin.Pseudo */
-.highlight .vc { color: #f8f8f2 } /* Name.Variable.Class */
-.highlight .vg { color: #f8f8f2 } /* Name.Variable.Global */
-.highlight .vi { color: #f8f8f2 } /* Name.Variable.Instance */
-.highlight .il { color: #ae81ff } /* Literal.Number.Integer.Long */
+/* ==========================================================================
+   Code blocks — grey panel + VS Code "Dark+" token colours
+   Works with Jekyll's default highlighter (Rouge). Write fenced blocks in
+   Markdown with a language, e.g.  ```python
+   The header bar (language label + copy button) is added by
+   /assets/js/codeblock.js
+   ========================================================================== */
 
-.highlight .gh { } /* Generic Heading & Diff Header */
-.highlight .gu { color: #75715e; } /* Generic.Subheading & Diff Unified/Comment? */
-.highlight .gd { color: #f92672; } /* Generic.Deleted & Diff Deleted */
-.highlight .gi { color: #a6e22e; } /* Generic.Inserted & Diff Inserted */
+/* ---- Container --------------------------------------------------------- */
+.t-body div.highlighter-rouge,
+.t-body figure.highlight {
+  position: relative;
+  margin: 20px 0;
+  background: #1e1e22;
+  border: 1px solid #2a2a30;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Rouge nests a second .highlight div — keep it transparent */
+.t-body div.highlighter-rouge .highlight {
+  background: transparent;
+  margin: 0;
+}
+
+/* ---- Header bar (built by codeblock.js) -------------------------------- */
+.cb-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 16px;
+  background: #232328;
+  border-bottom: 1px solid #2a2a30;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  color: #6e6e7a;
+  user-select: none;
+}
+.cb-lang { text-transform: uppercase; }
+.cb-file { color: #9a9aa6; letter-spacing: 0; text-transform: none; }
+.cb-file::before { content: "— "; color: #4a4a54; }
+.cb-copy {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid #34343c;
+  border-radius: 4px;
+  padding: 1px 8px;
+  font: inherit;
+  letter-spacing: 1px;
+  color: #6e6e7a;
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+.cb-copy:hover { color: #d4d4d4; border-color: #55555f; }
+.cb-copy.done  { color: #6a9955; border-color: #6a9955; }
+
+/* ---- Code area --------------------------------------------------------- */
+.t-body div.highlighter-rouge pre,
+.t-body figure.highlight pre {
+  background: transparent;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 0;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #d4d4d4;
+  tab-size: 4;
+}
+/* undo the inline-code pill style inside blocks */
+.t-body pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* scrollbar to match the terminal theme */
+.t-body pre::-webkit-scrollbar { height: 6px; }
+.t-body pre::-webkit-scrollbar-track { background: transparent; }
+.t-body pre::-webkit-scrollbar-thumb { background: #34343c; border-radius: 3px; }
+.t-body pre::-webkit-scrollbar-thumb:hover { background: #55555f; }
+
+/* ---- Token colours (VS Code Dark+) ------------------------------------- */
+.highlight .hll { background-color: #2c2c32; }
+
+/* comments */
+.highlight .c, .highlight .ch, .highlight .cm, .highlight .c1,
+.highlight .cs, .highlight .cd { color: #6a9955; font-style: italic; }
+.highlight .cp, .highlight .cpf { color: #c586c0; }          /* #include, preproc */
+
+/* keywords */
+.highlight .k, .highlight .kd, .highlight .kp,
+.highlight .kr, .highlight .kv { color: #569cd6; }
+.highlight .kc { color: #569cd6; }                          /* True, None, null */
+.highlight .kt { color: #4ec9b0; }                          /* int, char, uint64_t */
+.highlight .kn { color: #c586c0; }                          /* import, from, #include */
+.highlight .ow { color: #569cd6; }                          /* and, or, not, in */
+
+/* strings */
+.highlight .s, .highlight .sa, .highlight .sb, .highlight .sc,
+.highlight .dl, .highlight .sd, .highlight .s2, .highlight .s1,
+.highlight .sh, .highlight .sx, .highlight .ss { color: #ce9178; }
+.highlight .sd { color: #ce9178; }                          /* docstrings */
+.highlight .se { color: #d7ba7d; }                          /* \n \x00 escapes */
+.highlight .si { color: #569cd6; }                          /* f-string {braces} */
+.highlight .sr { color: #d16969; }                          /* regex */
+
+/* numbers */
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh,
+.highlight .mi, .highlight .il, .highlight .mo, .highlight .mx { color: #b5cea8; }
+
+/* names */
+.highlight .n, .highlight .nv, .highlight .vc, .highlight .vg,
+.highlight .vi, .highlight .vm, .highlight .py { color: #9cdcfe; }
+.highlight .nf, .highlight .fm { color: #dcdcaa; }          /* function names */
+.highlight .nb { color: #dcdcaa; }                          /* print, len, pow */
+.highlight .bp { color: #569cd6; }                          /* self, cls */
+.highlight .nc, .highlight .nn, .highlight .ne { color: #4ec9b0; }
+.highlight .nd { color: #dcdcaa; }                          /* @decorator */
+.highlight .no { color: #4fc1ff; }                          /* CONSTANTS */
+.highlight .na { color: #9cdcfe; }                          /* attributes */
+.highlight .nt { color: #569cd6; }                          /* html tags */
+.highlight .nl { color: #c8c8c8; }                          /* labels */
+.highlight .nx { color: #9cdcfe; }
+
+/* operators / punctuation / plain */
+.highlight .o, .highlight .p, .highlight .w, .highlight .x { color: #d4d4d4; }
+
+/* diffs and shell output */
+.highlight .gd { color: #ce9178; background: #3a1f1f; }     /* - removed */
+.highlight .gi { color: #b5cea8; background: #1f3a24; }     /* + added */
+.highlight .gh, .highlight .gu { color: #569cd6; font-weight: bold; }
+.highlight .gp { color: #6e6e7a; user-select: none; }       /* $ prompt */
+.highlight .go { color: #a0a0aa; }                          /* command output */
+.highlight .gr, .highlight .gt { color: #f44747; }
+.highlight .ge { font-style: italic; }
+.highlight .gs { font-weight: bold; }
+.highlight .err { color: #f44747; background: none; }

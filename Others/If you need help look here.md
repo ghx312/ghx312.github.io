@@ -13,6 +13,18 @@ If you want to input code use:
 {% raw %} + {% endraw %}
 Put the code inside these: `` to remove markdown formatting like Italics and Bold
 
+New Code Blocks:
+```python
+from pwn import *
+r = remote("chall.sctf.sg", 31337)
+print(r.recvline())
+```
+
+```python
+n = 0xc0ffee1337
+```
+{: data-file="solve.py"}
+
 LaTeX:
 Put your math in double dollar signs
 

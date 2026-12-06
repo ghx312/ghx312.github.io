@@ -1,0 +1,77 @@
+---
+layout: terminal_centered
+title: Stereo Madness
+permalink: /writeups/bctf26/stereo_madness/
+date: 2026-12-06
+category: writeups
+---
+
+# Description  
+Author: warri  
+Description: The Geometry Dash levels have escaped containment! They've taken over the Crypto cat now, and their difficulties have all been changed! This one seems to be the only easiest one left.     
+Challenge files:  
+[dist.py](/assets/downloads/writeups/bctf26/stereo_madness/dist.py)  
+
+### Writeup  
+```python
+from Crypto.Util.number import getPrime, bytes_to_long
+
+p, q = getPrime(512), getPrime(512)
+n = p * q
+m = bytes_to_long(b"bctf{?????????????}")
+c = pow(m, 0x10001, n)
+hint = p + q
+
+print(f'{n = }')
+print(f'{c = }')
+print(f'{hint = }')
+# p + q = hint
+# pq = n
+# can we find p and q?
+"""
+n = 127587017723251981229494511485159277128604571987148598895812076782793975193188301111052180620513449741503399192456572783306483792000463884052480777762091104764515250514706219244146294972595158904703606704340724780535460265561324360011662426521425516215806210011246250575868584339691223761869883413780249790019
+c = 9198850416420001911313857024651217094327998161898340837095908377428754771705331557611393533128499873778513403515977520111051725124109607458835785904549147927619995673562049051234410314457477444434911384425730316850999765161640503943969025618874141521150021397347492444965293284549663923319967665480056186807
+hint = 22895086277174788474361807783528835214391805541225001258416756338721929681513725496802449119947623548092899413632589466369505176760289236825403573771997676
+"""
+```
+{: data-file="dist.py"}  
+
+We are given a classic RSA setup, however, we are also given the sum of the factors of n. We can use this hint to recover the factors of n. Firstly, let p and q be the roots of a quadratic:  
+
+$$(x - p)(x - q) = 0$$  
+
+Expanding this gives us:  
+
+$$x^2 - (p + q)x + pq = 0$$  
+
+From, here we can note that the coefficients of the quadratic are known values, with the x coefficient being the hint provided and the constant being the public modulus.  
+
+By solving for x, we can obtain p and q individually. We can then calculate $$\phi(N) := (p - 1)(q - 1)$$ and decrypt by calculating $$c^{d} \equiv m \pmod{N}$$ where $$d := e^{-1} \pmod{\phi(N)}$$.  
+
+### Solve  
+**Final Flag**: bctf{f0r3v3r_b0und}
+
+[solve.py](/assets/downloads/writeups/bctf26/stereo_madness/Stereo_Madness_solve.py)  
+```python
+from Crypto.Util.number import bytes_to_long, long_to_bytes
+import math
+
+n = 127587017723251981229494511485159277128604571987148598895812076782793975193188301111052180620513449741503399192456572783306483792000463884052480777762091104764515250514706219244146294972595158904703606704340724780535460265561324360011662426521425516215806210011246250575868584339691223761869883413780249790019
+c = 9198850416420001911313857024651217094327998161898340837095908377428754771705331557611393533128499873778513403515977520111051725124109607458835785904549147927619995673562049051234410314457477444434911384425730316850999765161640503943969025618874141521150021397347492444965293284549663923319967665480056186807
+hint = 22895086277174788474361807783528835214391805541225001258416756338721929681513725496802449119947623548092899413632589466369505176760289236825403573771997676
+e = 65537
+
+discriminant = hint ** 2 - 4 * n
+sqrtval = math.isqrt(discriminant)
+p = (hint + sqrtval) // 2
+q = n // p
+
+phi = (p - 1) * (q - 1)
+d = pow(e, -1, phi)
+
+print(long_to_bytes(pow(c, d, n)))
+#bctf{f0r3v3r_b0und}
+```
+{: data-file="solve.py"} 
+
+
