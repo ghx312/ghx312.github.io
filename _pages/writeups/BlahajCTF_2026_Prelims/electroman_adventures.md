@@ -131,7 +131,23 @@ More importantly, we can express both $$g^{y_n} \pmod{q}$$ and $$h^{y_n} \pmod{q
 
 $$g^{y_n} \equiv (g^{y_{n - 1}})^a \times g^b \pmod{q}$$  
 
-$$h^{y_n} \equiv
+$$h^{y_n} \equiv (h^{y_{n - 1}})^a \times h^b \pmod{q}$$  
+
+This way, if we are able to obtain $$g^b \pmod{q}$$ and $$h^b \pmod{q}$$, we will be able to precalculate the next term of y without needing to increment it. 
+
+I saw that we were able to obtain 2 encrypted messages from selecting option 1, by selecting it twice we get:  
+
+$$g^{y_0} \pmod{q}$$  
+
+$$m_0 h^{y_0} \pmod{q}$$  
+
+$$g^{y_1} \equiv (g^{y_0})^a \times g^b \pmod{q}$$  
+
+$$m_1 h^{y_1} \equiv (h^{y_0})^a \times h^b \pmod{q}$$  
+
+Rearranging we can solve for both $$g^b$$ and $$h^b$$:  
+
+$$$$  
 
 ### Solve  
 **Final Flag**: bctf{i5+th1s_br34k1nG-f0rw4rd_Secr3cy??}  
