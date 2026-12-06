@@ -125,7 +125,7 @@ $$\text{CT2} \equiv m(h^y) \pmod{q}$$
 However, we have a problem where self.y value is incremented before decryption, so we need to be able to deduce the value of $$g^y \pmod{q}$$ and $$h^y \pmod{q}$$ using previous terms of $$y$$.  
 From the LCG, we can see that:  
 
-$$ y_{n + 1} \equiv ay_n + b \pmod{q}$$ 
+$$y_{n + 1} \equiv ay_n + b \pmod{q}$$ 
 
 More importantly, we can express both $$g^{y_n} \pmod{q}$$ and $$h^{y_n} \pmod{q}$$ as:  
 
@@ -145,9 +145,19 @@ $$g^{y_1} \equiv (g^{y_0})^a \times g^b \pmod{q}$$
 
 $$m_1 h^{y_1} \equiv (h^{y_0})^a \times h^b \pmod{q}$$  
 
-Rearranging we can solve for both $$g^b$$ and $$h^b$$:  
+Rearranging we can solve for both $$g^b$$ and $$h^b$$, and using option 2 to decrypt the ciphertext to find their corresponding messages: 
 
-$$$$  
+$$g^b \equiv \frac{g^{y_1}}{g^{ay_0}} \pmod{q}$$  
+
+$$h^b \equiv \frac{(m_1)^{-1}h^{y_1}}{(h^{y_0})^a} \pmod{q}$$  
+
+Now, that we have $$g^b \pmod{q}$$ and $$h^b \pmod{q}$$, we can encrypt the target message (m):  
+
+$$c_1 \equiv (g^{y_1})^a \times g^b \pmod{q}$$  
+
+$$c_2 \equiv m(h^{y_1}) \times h^b \pmod{q}$$  
+
+Submitting these 2 into the decrypt function allows us to trigger the flag.
 
 ### Solve  
 **Final Flag**: bctf{i5+th1s_br34k1nG-f0rw4rd_Secr3cy??}  
