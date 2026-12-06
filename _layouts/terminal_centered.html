@@ -23,6 +23,7 @@
     .t-prompt{display:flex;align-items:baseline;gap:0;margin-bottom:28px;margin-left:4px;}
     .t-user{color:#5a8a5a;}
     .t-path{color:#5a7aaa;}
+    .t-layout{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:start;}
 
     .t-body{max-width:1080px;margin: 0 auto}
     .t-body h1,.t-body h2,.t-body h3{color:#a8a8b8;margin-bottom:12px;margin-top:24px;}
@@ -55,6 +56,7 @@
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <link rel="stylesheet" href="/assets/css/syntax.css">
   <script src="/assets/js/codeblock.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/mobile.css">
   <link rel="icon" type="image/x-icon" href="/assets/img/PFP.ico">
 </head>
 <!--Table of Contents-->
@@ -70,6 +72,13 @@
       const level = parseInt(h.tagName[1]);
       a.style.paddingLeft = ((level - 1) * 10) + 'px';
       toc.appendChild(a);
+    });
+    // Mobile: tap CONTENTS to open/close the list, tapping a link closes it
+    toc.querySelector('.t-toc-label').addEventListener('click', function() {
+      toc.classList.toggle('open');
+    });
+    toc.addEventListener('click', function(e) {
+      if (e.target.tagName === 'A') toc.classList.remove('open');
     });
   });
 </script>
@@ -113,9 +122,9 @@
   </div>
 
   <div class="t-scroll-area">
-    <div style="display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: start;">
+    <div class="t-layout">
       <div class="t-toc" id="toc">
-        <div class="t-toc-label">CONTENTS</div>
+        <div class="t-toc-label"><span class="t-toc-arrow">▸</span>CONTENTS</div>
       </div>
       <div class="t-body">
         {{ content }}

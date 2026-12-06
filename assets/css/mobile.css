@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Mobile / small-screen rules for every layout.
+   Linked last in each layout's <head> so these override the inline <style>.
+   Desktop (wider than 900px) is NOT changed by anything in this file,
+   except the "safe on all sizes" block directly below.
+   ========================================================================== */
+
+/* ---- Safe on all sizes: stop wide content from breaking the page ------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+.t-body img, .rx-body img { max-width: 100%; height: auto; }
+
+/* Display equations ($$...$$) scroll sideways instead of overflowing */
+.t-body mjx-container[display="true"],
+.rx-body mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+/* Markdown tables scroll sideways */
+.t-body table, .rx-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Long words / hashes / URLs in normal text wrap instead of overflowing */
+.t-body p, .t-body li, .t-body h1, .t-body h2, .t-body h3,
+.rx-body p, .rx-body li { overflow-wrap: anywhere; }
+.t-body p code, .t-body li code { overflow-wrap: anywhere; }
+
+/* Grid children may shrink below their content width */
+.t-layout > *, .t-main > * { min-width: 0; }
+
+/* TOC toggle arrow is only shown on small screens */
+.t-toc-label .t-toc-arrow { display: none; }
+
+
+/* ==========================================================================
+   Tablets and small laptops (900px and below)
+   ========================================================================== */
+@media (max-width: 900px) {
+
+  /* ---- terminal_centered: TOC moves above the text and collapses ------- */
+  .t-scroll-area { height: auto; overflow: visible; }
+  .t-layout { grid-template-columns: 1fr; gap: 20px; }
+  .t-layout > .t-body { width: 100%; margin: 0; } /* fill the column, don't grow to widest equation */
+
+  .t-toc {
+    position: static;
+    background: #16161e;
+    border: 1px solid #1c1c26;
+    border-radius: 6px;
+    padding: 10px 14px;
+  }
+  .t-toc-label {
+    margin-bottom: 0;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .t-toc-label .t-toc-arrow { display: inline; transition: transform .15s; }
+  .t-toc.open .t-toc-label { margin-bottom: 8px; }
+  .t-toc.open .t-toc-arrow { transform: rotate(90deg); }
+  .t-toc a { display: none; padding-top: 2px; padding-bottom: 2px; }
+  .t-toc.open a { display: block; }
+
+  /* Inline equations that are wider than the screen scroll sideways */
+  .t-body mjx-container:not([display="true"]) {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+  }
+
+  /* ---- terminal_home: profile on top, full width ------------------------ */
+  .t-main { grid-template-columns: 1fr; gap: 28px; }
+  /* show prompt + nav first, then profile, then posts */
+  .t-right { display: contents; }
+  .t-right > div:first-child { order: -1; }
+  .t-profile {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    column-gap: 16px;
+    row-gap: 14px;
+    align-items: center;
+  }
+  .t-profile > * { grid-column: 1 / -1; }
+  .t-profile > .t-avatar { grid-column: 1; }
+  .t-profile > .t-avatar + div { grid-column: 2; }
+  .t-social { width: auto; }
+  .t-ascii-box { width: 100%; }
+  .t-ascii { width: auto; white-space: pre-wrap; }
+}
+
+
+/* ==========================================================================
+   Phones (600px and below)
+   ========================================================================== */
+@media (max-width: 600px) {
+
+  /* ---- Shared frame ------------------------------------------------------ */
+  .t-wrap { padding: 20px 16px; font-size: 13px; }
+  .t-topbar { margin-bottom: 20px; padding-bottom: 12px; }
+
+  .t-prompt {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    margin-bottom: 18px;
+    margin-left: 0;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .t-nav { flex-wrap: wrap; row-gap: 4px; margin-bottom: 24px; }
+  .t-nav a { margin-right: 18px; padding: 6px 0; } /* bigger tap targets */
+
+  .t-footer { flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  .t-footer-left { flex: 1 1 200px; }
+
+  /* ---- Article text ------------------------------------------------------ */
+  .t-body h1 { font-size: 1.5em; }
+  .t-body h2 { font-size: 1.3em; }
+  .t-body h3 { font-size: 1.1em; }
+  .t-body p { line-height: 1.8; }
+  .t-body ul, .t-body ol { padding-left: 18px; }
+
+  /* Code blocks: a bit smaller, edge to edge feels cramped so keep margins */
+  .t-body div.highlighter-rouge pre,
+  .t-body figure.highlight pre { font-size: 12px; padding: 12px; }
+  .cb-head { padding: 5px 10px 5px 12px; }
+
+  /* ---- terminal_home: posts list stacks date/tag over the title --------- */
+  .t-post {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "date tag" "title title";
+    row-gap: 2px;
+    column-gap: 12px;
+    padding: 10px 0;
+  }
+  .t-pdate  { grid-area: date; }
+  .t-ptag   { grid-area: tag; }
+  .t-ptitle { grid-area: title; font-size: 13px; }
+
+  .t-profile { padding: 18px 16px; }
+  .t-slink { padding: 3px 0; }
+  .t-ascii-box { padding: 16px; }
+
+  /* ---- redacted layout --------------------------------------------------- */
+  .rx-topbar { flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+  .rx-docref, .rx-topright { font-size: 9px; }
+  .rx-nav { flex-wrap: wrap; gap: 12px; padding: 14px 16px; }
+  .rx-links { flex-wrap: wrap; gap: 8px 18px; }
+  .rx-links a { padding: 4px 0; }
+  .rx-body { padding: 24px 16px; }
+  .rx-footer { flex-wrap: wrap; gap: 8px; padding: 14px 16px; }
+}
