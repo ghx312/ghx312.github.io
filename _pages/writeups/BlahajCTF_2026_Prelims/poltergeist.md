@@ -10,7 +10,7 @@ category: writeups
 Author: warri  
 Description: Legends claim of a phantom ship, one that sailed out to sea and never returned. It is said that the crew of ghosts found great treasure, only if your parameters are true...  
 Challenge files:  
-[dist.py](/assets/downloads/writeups/bctf26/poltergeist/chall.py)  
+[chall.py](/assets/downloads/writeups/bctf26/poltergeist/chall.py)  
 
 ### Writeup  
 ```python
@@ -45,7 +45,7 @@ $$b \equiv {y_1}^2 - {x_1}^3 - a{x_1} \pmod{p}$$
 
 Now that we have the coefficients of the curve, we can solve for the y-coordinate for F:  
 
-$$F_y = 1 + a + b \pmod{p}$$  
+$${F_y}^{2} = 1 + a + b \pmod{p}$$  
 
 ### Solve  
 **Final Flag**: bctf{ev3n-1nvis1bl3_ph4nt0ms_c4n_be-f0und...with-Orbs}

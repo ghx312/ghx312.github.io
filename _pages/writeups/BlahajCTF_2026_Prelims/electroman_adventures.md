@@ -125,7 +125,7 @@ $$\text{CT2} \equiv m(h^y) \pmod{q}$$
 However, we have a problem where self.y value is incremented before decryption, so we need to be able to deduce the value of $$g^y \pmod{q}$$ and $$h^y \pmod{q}$$ using previous terms of $$y$$.  
 From the LCG, we can see that:  
 
-$$y_{n + 1} \equiv ay_n + b \pmod{q}$$ 
+$$y_{n + 1} \equiv ay_n + b \pmod{q - 1}$$ 
 
 More importantly, we can express both $$g^{y_n} \pmod{q}$$ and $$h^{y_n} \pmod{q}$$ as:  
 
