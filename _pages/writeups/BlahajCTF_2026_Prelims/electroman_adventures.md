@@ -149,7 +149,7 @@ Rearranging we can solve for both $$g^b$$ and $$h^b$$, and using option 2 to dec
 
 $$g^b \equiv \frac{g^{y_1}}{g^{ay_0}} \pmod{q}$$  
 
-$$h^b \equiv \frac{(m_1)^{-1}h^{y_1}}{(h^{y_0})^a} \pmod{q}$$  
+$$h^b \equiv \frac{(m_1)^{-1}(m_1)h^{y_1}}{((m_0)^{-1}(m_0)h^{y_0})^a} \pmod{q}$$  
 
 Now, that we have $$g^b \pmod{q}$$ and $$h^b \pmod{q}$$, we can encrypt the target message (m):  
 
