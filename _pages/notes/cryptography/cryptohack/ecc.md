@@ -6,4 +6,6 @@ date: 2026-04-07
 category: notes
 ---
 
-I am ECC
+# Introduction  
+Welcome to Elliptic Curve Cryptography, here we will talk about how ECC works, how we can break weak ECC implementations and walkthrough of challenges.  
+
