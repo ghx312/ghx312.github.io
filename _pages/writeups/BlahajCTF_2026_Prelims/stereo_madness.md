@@ -1,6 +1,6 @@
 ---
 layout: terminal_centered
-title: Stereo Madness
+title: Stereo Madness - BlahajCTF 2026
 permalink: /writeups/bctf26/stereo_madness/
 date: 2026-12-06
 category: writeups

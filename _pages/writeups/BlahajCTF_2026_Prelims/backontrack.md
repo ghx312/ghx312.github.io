@@ -1,6 +1,6 @@
 ---
 layout: terminal_centered
-title: BackOnTrack
+title: BackOnTrack - BlahajCTF 2026
 permalink: /writeups/bctf26/backontrack/
 date: 2026-12-06
 category: writeups

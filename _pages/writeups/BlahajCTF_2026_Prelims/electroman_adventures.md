@@ -1,6 +1,6 @@
 ---
 layout: terminal_centered
-title: ELectroman Adventures
+title: ELectroman Adventures - BlahajCTF 2026
 permalink: /writeups/bctf26/electroman_adventures/
 date: 2026-12-06
 category: writeups

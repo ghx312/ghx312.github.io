@@ -1,6 +1,6 @@
 ---
 layout: terminal_centered
-title: Poltergeist
+title: Poltergeist - BlahajCTF 2026
 permalink: /writeups/bctf26/poltergeist/
 date: 2026-12-06
 category: writeups

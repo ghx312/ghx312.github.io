@@ -1,6 +1,6 @@
 ---
 layout: terminal
-title: BlahajCTF 2026 Prelims
+title: BlahajCTF 2026
 permalink: /writeups/bctf26/
 ---
 
