@@ -164,7 +164,7 @@ Space Complexity: O$$(1)$$
 Pohlig-Hellman is an algorithm used for solving ECDLP given that the order of the generator is smooth (Which means that it is factorable, preferably many small prime factors). Given $$E(\mathbb{F}_p)$$ and $$G$$ where $$\vert G \vert = n$$ where $$n$$ is a smooth number, $$Q = kG$$, find $$k$$.  
 
 Express $$n$$ into its prime factors: $$n = \prod p_i^{e_i}$$  
-Project the problem into its subgroups using the cofactoe, $$h_i = \frac{n}{p_i^{e_i}}$$, where each subgroup will have to solve $$Q_i = k_iG_i$$ where $$k_i \equiv k \pmod{p_i^{e_i}}$$, $$G_i = h_iG$$ and $$Q_i = h_iQ$$.  
+Project the problem into its subgroups using the cofactor, $$h_i = \frac{n}{p_i^{e_i}}$$, where each subgroup will have to solve $$Q_i = k_iG_i$$ where $$k_i \equiv k \pmod{p_i^{e_i}}$$, $$G_i = h_iG$$ and $$Q_i = h_iQ$$.  
 
 In order to solve these subgroups, we can use Pollard's Rho or BSGS.  
 
