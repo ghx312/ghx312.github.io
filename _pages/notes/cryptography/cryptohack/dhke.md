@@ -212,6 +212,3 @@ In order to understand how to decrypt go to [Symmetric Encryption](/notes/crypto
 
 ### Pohlig-Hellman
 Pohlig-Hellman is an attack on the discrete logarithm problem in subgroup's whose order is a smooth integer (Smooth meaning easily factorable).  
-
-
-

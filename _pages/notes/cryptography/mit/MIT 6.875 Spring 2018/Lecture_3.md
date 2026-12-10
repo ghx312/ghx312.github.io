@@ -150,18 +150,18 @@ By taking $$log_g()$$ on both sides, we also switch the modulo to p - 1 to take 
 $$k = e_1log_g(p_1) + e_2log_g(p_2) \dots \pmod{p - 1}$$  
 
 5^1 = 5 mod 37 => 1 = log$$_5$$(5) mod 36  
-5^3 = 20 mod 37 => 3 = 2log$$_5$$(2) + log$$_5$$(5) mod 36  
+5^23 = 20 mod 37 => 23 = 2log$$_5$$(2) + log$$_5$$(5) mod 36  
 5^11 = 2 mod 37 => 11 = log$$_5$$(2) mod 36  
-5^22 = 3 mod 37 => 22 = log$$_5$$(3) mod 36  
+5^34 = 3 mod 37 => 34 = log$$_5$$(3) mod 36  
 
 ##### Step 3: Solving Linear Systems  
 After we obtain the system of equations, we can solve the linear equations  
 
-$$\begin{bmatrix} 2 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1\end{bmatrix} \begin{bmatrix} log_{5}2 \\ log_{5}3 \\ log_{5}5\end{bmatrix} = \begin{bmatrix} 3 \\ 11 \\ 12 \\ 1\end{bmatrix} \pmod{36}$$  
+$$\begin{bmatrix} 2 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1\end{bmatrix} \begin{bmatrix} log_{5}2 \\ log_{5}3 \\ log_{5}5\end{bmatrix} = \begin{bmatrix} 23 \\ 11 \\ 34 \\ 1\end{bmatrix} \pmod{36}$$  
 
 ##### Factor Base Logs  
 $$log_{5}2 \equiv 11 \pmod{36}$$  
-$$log_{5}3 \equiv 22 \pmod{36}$$  
+$$log_{5}3 \equiv 34 \pmod{36}$$  
 $$log_{5}5 \equiv 1 \pmod{36}$$  
 
 ##### Step 4: Target Decompositions  

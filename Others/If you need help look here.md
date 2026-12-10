@@ -30,3 +30,9 @@ Put your math in double dollar signs
 
 Centering Images:
 Append this to the end of the image:  {: style="display: block; margin: 0 auto;"}
+
+Adding subtext to pictures:
+![Here lies a picture](/assets/downloads/notes/crypto/ecc/secp256k1.png "secp256k1: The curve that protects bitcoin. $$y^2 = x^3 + 7$$"){: style="display: block; margin: 0 auto;"}
+
+Size of picture:
+{: style="display: block; margin: 0 auto; width: 400px;"}
