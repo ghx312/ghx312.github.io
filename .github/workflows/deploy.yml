@@ -21,6 +21,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: ghx312/ghx312.github.io-src
+          ref: live
           token: ${{ secrets.SRC_TOKEN }}
           persist-credentials: false
 
